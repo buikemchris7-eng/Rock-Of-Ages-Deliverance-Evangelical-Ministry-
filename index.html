@@ -1,7 +1,223 @@
 
 <div class="app">
   <header>
-  
+  <style> 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.app {
+  width: 100%;
+  max-width: 700px;
+  margin: 30px auto;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+header {
+  background: #101f3a;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  color: #e8c77a;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+header h2 {
+  margin-top: 20px;
+  color: white;
+}
+
+main {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+main h2 {
+  color: #101f3a;
+  margin-bottom: 15px;
+}
+
+main p {
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+button {
+  background: #38bdf8;
+  color: #101f3a;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0ea5e9;
+}
+
+footer {
+  background: #101f3a;
+  color: white;
+  text-align: center;
+  padding: 18px;
+  font-size: 12px;
+}
+
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  max-width: 450px;
+  margin: 25px auto;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: #38bdf8;
+}
+
+.search-box button {
+  padding: 13px 18px;
+}
+
+@media (max-width: 450px) {
+  .search-box {
+    flex-direction: column;
+  }
+}
+
+#hymnList {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.hymn {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 18px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.hymn h3 {
+  color: #101f3a;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.hymn p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+
+#lyricsPage {
+  text-align: left;
+  padding: 20px;
+}
+
+#lyricsPage h2 {
+  color: #101f3a;
+  margin: 25px 0;
+}
+
+#lyricsContent {
+  white-space: pre-line;
+  font-size: 18px;
+  line-height: 2;
+  color: #334155;
+  margin-top: 20px;
+}
+
+#lyricsPage button {
+  margin-bottom: 15px;
+}
+
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.categories button {
+  background: #101f3a;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.categories button:hover {
+  background: #c49b42;
+  color: #101f3a;
+}
+
+
+.hymn button {
+  margin-top: 12px;
+  background: #e8c77a;
+  color: #101f3a;
+  padding: 9px 15px;
+  font-size: 13px;
+}
+
+.hymn button:hover {
+  background: #d4aa50;
+}
+
+
+.audio-player {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f1f5f9;
+  border-radius: 12px;
+}
+
+.audio-player h3 {
+  color: #101f3a;
+  margin-bottom: 15px;
+}
+
+.audio-player audio {
+  width: 100%;
+}
+<style >
+
 <link rel="manifest" href="./manifest.json">
 
 <meta name="theme-color" content="#101f3a">
@@ -125,7 +341,221 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<script>
 
+const searchInput = document.getElementById("hymnSearch");
+
+const searchButton = document.getElementById("searchBtn");
+
+const hymns = document.querySelectorAll(".hymn");
+
+searchButton.addEventListener("click", function() {
+
+  const searchText = searchInput.value.toLowerCase();
+
+  hymns.forEach(function(hymn) {
+
+    const hymnName = hymn.textContent.toLowerCase();
+
+    if (hymnName.includes(searchText)) {
+
+      hymn.style.display = "block";
+
+    } else {
+
+      hymn.style.display = "none";
+
+    }
+
+  });
+
+});
+
+
+
+const hymnData = [
+  {
+    title: "001 - Amazing Grace",
+    category: "Traditional",
+    lyrics: "Amazing Grace\n\nVerse 1\nAdd your authorized lyrics here."
+  },
+
+  {
+    title: "002 - What a Friend We Have in Jesus",
+    category: "Traditional",
+    lyrics: "What a Friend We Have in Jesus\n\nVerse 1\nAdd your authorized lyrics here."
+  },
+
+  {
+    title: "003 - How Great Thou Art",
+    category: "Worship",
+    lyrics: "How Great Thou Art\n\nVerse 1\nAdd your authorized lyrics here."
+  },
+
+  {
+    title: "004 - Great Are You Lord",
+    category: "Contemporary",
+    lyrics: "Great Are You Lord\n\nAdd your authorized lyrics here."
+  },
+
+  {
+    title: "005 - Praise to the Lord",
+    category: "Praise",
+    lyrics: "Praise to the Lord\n\nAdd your authorized lyrics here."
+  },
+
+  {
+    title: "006 - Give Thanks",
+    category: "Thanksgiving",
+    lyrics: "Give Thanks\n\nAdd your authorized lyrics here."
+  }
+];
+
+
+function openHymn(index) {
+  document.getElementById("hymnList").style.display = "none";
+
+  document.getElementById("lyricsPage").style.display = "block";
+
+  document.getElementById("lyricsTitle").textContent =
+    hymnData[index].title;
+
+  document.getElementById("lyricsContent").textContent =
+    hymnData[index].lyrics;
+    
+    document.getElementById("hymnAudio").src =
+  hymnData[index].audio;
+}
+
+function closeHymn() {
+  document.getElementById("lyricsPage").style.display = "none";
+
+  document.getElementById("hymnList").style.display = "block";
+}
+
+
+
+
+function filterCategory(category) {
+
+  const hymns = document.querySelectorAll(".hymn");
+
+  hymns.forEach(function(hymn, index) {
+
+    const hymnCategory = hymnData[index].category;
+
+    if (
+      category === "All" ||
+      category === hymnCategory
+    ) {
+
+      hymn.style.display = "block";
+
+    } else {
+
+      hymn.style.display = "none";
+
+    }
+
+  });
+
+}
+
+
+let favourites = JSON.parse(
+  localStorage.getItem("favouriteHymns")
+) || [];
+
+function toggleFavourite(index) {
+
+  if (favourites.includes(index)) {
+
+    favourites = favourites.filter(
+      function(item) {
+        return item !== index;
+      }
+    );
+
+  } else {
+
+    favourites.push(index);
+
+  }
+
+  localStorage.setItem(
+    "favouriteHymns",
+    JSON.stringify(favourites)
+  );
+
+  updateFavouriteButtons();
+}
+
+function updateFavouriteButtons() {
+
+  const buttons = document.querySelectorAll(".hymn button");
+
+  buttons.forEach(function(button, index) {
+
+    if (favourites.includes(index)) {
+
+      button.textContent = "❤️ Saved";
+
+    } else {
+
+      button.textContent = "♡ Favourite";
+
+    }
+
+  });
+}
+
+updateFavouriteButtons();
+
+
+
+
+
+const CACHE_NAME = "rock-of-ages-v1";
+
+const FILES_TO_CACHE = [
+  "./",
+  "./index.html",
+  "./manifest.json"
+];
+
+self.addEventListener("install", function(event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(function(cache) {
+      return cache.addAll(FILES_TO_CACHE);
+    })
+  );
+});
+
+self.addEventListener("fetch", function(event) {
+  event.respondWith(
+    caches.match(event.request).then(function(response) {
+      return response || fetch(event.request);
+    })
+  );
+});
+
+self.addEventListener("activate", function(event) {
+  event.waitUntil(
+    caches.keys().then(function(names) {
+      return Promise.all(
+        names
+          .filter(function(name) {
+            return name !== CACHE_NAME;
+          })
+          .map(function(name) {
+            return caches.delete(name);
+          })
+      );
+    })
+  );
+});
+
+</script>
 
 
   <footer>
